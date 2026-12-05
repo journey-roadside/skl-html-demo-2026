@@ -6,17 +6,17 @@
 <meta name="description" content="湖北社科数据信息联盟排行榜：知识共建数据看板，展示联盟知识贡献、成员单位活跃度与专家贡献排行。">
 <meta name="theme-color" content="#fcfaf8">
 <title>联盟排行榜 · 湖北社科数据信息联盟</title>
-<link rel="stylesheet" href="../assets/css/tokens.css">
-<link rel="stylesheet" href="../assets/css/auth-modal.css">
-<link rel="stylesheet" href="../assets/css/portal-home.css">
-<link rel="stylesheet" href="../assets/css/alliance-leaderboard.css">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/auth-modal.css">
+<link rel="stylesheet" href="./assets/css/portal-home.css">
+<link rel="stylesheet" href="./assets/css/alliance-leaderboard.css">
 </head>
 <body>
 
 <!-- ======== 顶部导航（镜像官网首页，见 AGENTS.md 镜像实现约定） ======== -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="../index.html" aria-label="湖北社科数据信息联盟首页">
+    <a class="brand" href="./index.html" aria-label="湖北社科数据信息联盟首页">
       <span class="brand-text">
         <span class="brand-name">湖北社科数据信息联盟</span>
         <span class="brand-en">Hubei Social Sciences Data Alliance</span>
@@ -24,12 +24,12 @@
     </a>
 
     <nav class="site-nav" aria-label="主导航">
-      <a class="nav-link" href="../index.html#news">官方资讯</a>
+      <a class="nav-link" href="./news.html">官方资讯</a>
       <a class="nav-link" href="./knowledge-alliance.html">知识联盟</a>
-      <a class="nav-link is-active" href="./alliance-leaderboard.html" aria-current="page">联盟排行榜</a>
+      <a class="nav-link is-active" href="./alliance-leaderboard.html" aria-current="page"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87M18 5h3v2a4 4 0 0 1-3 3.87"/></svg></span>联盟排行榜</a>
       <a class="nav-link" href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
       <a class="nav-link" href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
-      <a class="nav-link" href="../index.html#about">关于</a>
+      <a class="nav-link" href="./index.html#about">关于</a>
       <button class="btn btn-primary btn-sm nav-auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
       <span class="nav-user" data-nav-user hidden>
         <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
@@ -57,12 +57,12 @@
       <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">×</button>
     </div>
     <nav class="drawer-nav" aria-label="移动端导航">
-      <a href="../index.html#news">官方资讯</a>
+      <a href="./news.html">官方资讯</a>
       <a href="./knowledge-alliance.html">知识联盟</a>
-      <a href="./alliance-leaderboard.html" aria-current="page">联盟排行榜</a>
+      <a href="./alliance-leaderboard.html" aria-current="page"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87M18 5h3v2a4 4 0 0 1-3 3.87"/></svg></span>联盟排行榜</a>
       <a href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
       <a href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
-      <a href="../index.html#about">关于</a>
+      <a href="./index.html#about">关于</a>
       <button class="btn btn-primary btn-sm drawer-nav__auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
       <span class="drawer-nav__user" data-nav-user hidden>
         <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
@@ -102,7 +102,7 @@
       <article class="rank-overview-card">
         <h2 class="rank-overview-head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 19h20M8 7h8M8 11h8"/></svg>
-          知识联盟
+          联盟知识库
         </h2>
         <div class="rank-overview-main">
           <strong class="rank-overview-num" data-count="5200" data-suffix="+">5,200+</strong>
@@ -156,10 +156,10 @@
         <header class="rank-panel-head">
           <h2 class="rank-panel-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
-            共享热度排行
+            知识热度排行
           </h2>
           <div class="rank-tabs" role="tablist" aria-label="排行口径" data-rank-tabs>
-            <button type="button" role="tab" aria-selected="true" class="is-active" data-rank-tab="files">共享文件</button>
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-rank-tab="files">知识文档</button>
             <button type="button" role="tab" aria-selected="false" data-rank-tab="topics">知识主题</button>
           </div>
         </header>
@@ -184,6 +184,14 @@
           <div class="rank-bar-row">
             <span class="rank-bar-name">公共文化空间参与式更新案例</span>
             <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 24%"><span class="rank-bar-value">132</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">数字治理与公共政策协同分析</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 18%"><span class="rank-bar-value">98</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">湖北社科人才队伍建设研究</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 16%"><span class="rank-bar-value">86</span></div></div>
           </div>
         </div>
       </article>
@@ -340,7 +348,6 @@
       <div class="footer-col">
         <h3 class="footer-col-title">平台工具</h3>
         <a href="./knowledge-alliance.html">知识联盟</a>
-        <a href="./alliance-leaderboard.html">联盟排行榜</a>
         <a href="#" data-toast="更新日志后续接入">更新日志</a>
       </div>
       <div class="footer-col">
@@ -366,8 +373,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/auth.js"></script>
-<script src="../assets/js/portal-home.js"></script>
-<script src="../assets/js/alliance-leaderboard.js"></script>
+<script src="./assets/js/auth.js"></script>
+<script src="./assets/js/portal-home.js"></script>
+<script src="./assets/js/alliance-leaderboard.js"></script>
 </body>
 </html>

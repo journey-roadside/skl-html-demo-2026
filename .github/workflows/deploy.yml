@@ -25,7 +25,7 @@ jobs:
     - name: Collect site files
       run: |
         mkdir -p dist
-        cp -r index.html pages assets README.md dist/
+        cp -r index.html pages README.md dist/
 
     # 静态托管直传：环境 ID 取自 Secrets，不依赖 cloudbaserc.json；部署到 /skl-2026
     - name: Deploy to CloudBase Static Hosting

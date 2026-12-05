@@ -7,6 +7,8 @@
 
 /* 顶栏 fixed，主区补出导航高度（与 news.css 同一做法） */
 .rank-page {
+  /* 冠军卡与前三名序号的强调描边（信号橙 35% 透明度） */
+  --rank-accent-border: rgba(251, 129, 71, 0.35);
   padding: calc(var(--nav-height) + 48px) 0 var(--spacing-16);
   background:
     radial-gradient(1200px 400px at 85% -120px, var(--accent-soft), transparent 70%),
@@ -20,8 +22,12 @@
 /* ============ 顶部横幅 ============ */
 .rank-hero {
   position: relative;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  padding: var(--spacing-10) var(--spacing-12);
+  /* 横幅高度固定 200px，内容垂直居中；窄屏内容变高时自动撑开 */
+  min-height: 200px;
+  padding: var(--spacing-6) var(--spacing-12);
   margin-bottom: var(--spacing-8);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -66,7 +72,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-3);
-  font-family: var(--font-display);
+  /* 继承全站无衬线字体，与官网首页各标题一致 */
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-bold);
   color: var(--foreground);
@@ -208,7 +214,8 @@
   display: grid;
   grid-template-columns: 32fr 34fr 34fr;
   gap: var(--spacing-4);
-  align-items: start;
+  /* 三栏卡片高度统一，以最高一栏为准 */
+  align-items: stretch;
 }
 
 .rank-panel {
@@ -272,7 +279,7 @@
 .rank-bars {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-3);
   padding-top: var(--spacing-2);
 }
 
@@ -355,9 +362,10 @@
   background: var(--card);
 }
 
-.rank-badge--1 { color: #7a4d00; background: var(--accent); }
-.rank-badge--2 { color: var(--accent-foreground); background: var(--accent-soft); }
-.rank-badge--3 { color: var(--text-secondary); background: var(--border-strong); }
+.rank-badge--1 { color: #7a4d00; background: var(--accent); border-color: var(--rank-accent-border); }
+.rank-badge--2 { color: var(--accent-foreground); background: var(--accent-soft); border-color: var(--rank-accent-border); }
+/* 第三名沿用第二名样式 */
+.rank-badge--3 { color: var(--accent-foreground); background: var(--accent-soft); border-color: var(--rank-accent-border); }
 
 .rank-org-name {
   flex: 1;
@@ -408,7 +416,7 @@
 /* 第二名居中为冠军位时用暖色底强调（视觉次序 2-1-3，见 HTML 注释） */
 .rank-expert-card.is-champion {
   background: var(--accent-soft);
-  border-color: rgba(251, 129, 71, 0.35);
+  border-color: var(--rank-accent-border);
 }
 
 .rank-expert-medal {

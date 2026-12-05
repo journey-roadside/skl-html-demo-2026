@@ -15,7 +15,7 @@
     leaving = true;
     if (withToast) window.SKApp?.showToast("当前用户已退出登录");
     window.setTimeout(function () {
-      window.location.replace("../index.html");
+      window.location.replace("./index.html");
     }, withToast ? 1400 : 0);
   };
 

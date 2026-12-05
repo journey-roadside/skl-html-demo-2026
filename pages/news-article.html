@@ -6,18 +6,18 @@
 <meta name="description" content="湖北社科数据信息联盟官方资讯文章详情。">
 <meta name="theme-color" content="#fcfaf8">
 <title>官方资讯 · 湖北社科数据信息联盟</title>
-<link rel="stylesheet" href="../assets/css/tokens.css">
-<link rel="stylesheet" href="../assets/css/auth-modal.css">
-<link rel="stylesheet" href="../assets/css/portal-home.css">
-<link rel="stylesheet" href="../assets/css/news.css">
-<link rel="stylesheet" href="../assets/css/news-article.css">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/auth-modal.css">
+<link rel="stylesheet" href="./assets/css/portal-home.css">
+<link rel="stylesheet" href="./assets/css/news.css">
+<link rel="stylesheet" href="./assets/css/news-article.css">
 </head>
 <body>
 
 <!-- ======== 顶部导航（镜像官网首页，见 AGENTS.md 镜像实现约定） ======== -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="../index.html" aria-label="湖北社科数据信息联盟首页">
+    <a class="brand" href="./index.html" aria-label="湖北社科数据信息联盟首页">
       <span class="brand-text">
         <span class="brand-name">湖北社科数据信息联盟</span>
         <span class="brand-en">Hubei Social Sciences Data Alliance</span>
@@ -27,9 +27,10 @@
     <nav class="site-nav" aria-label="主导航">
       <a class="nav-link is-active" href="./news.html" aria-current="page">官方资讯</a>
       <a class="nav-link" href="./knowledge-alliance.html">知识联盟</a>
+      <a class="nav-link" href="./alliance-leaderboard.html"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87M18 5h3v2a4 4 0 0 1-3 3.87"/></svg></span>联盟排行榜</a>
       <a class="nav-link" href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
       <a class="nav-link" href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
-      <a class="nav-link" href="../index.html#about">关于</a>
+      <a class="nav-link" href="./index.html#about">关于</a>
       <button class="btn btn-primary btn-sm nav-auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
       <span class="nav-user" data-nav-user hidden>
         <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
@@ -59,9 +60,10 @@
     <nav class="drawer-nav" aria-label="移动端导航">
       <a href="./news.html" aria-current="page">官方资讯</a>
       <a href="./knowledge-alliance.html">知识联盟</a>
+      <a href="./alliance-leaderboard.html"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87M18 5h3v2a4 4 0 0 1-3 3.87"/></svg></span>联盟排行榜</a>
       <a href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
       <a href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
-      <a href="../index.html#about">关于</a>
+      <a href="./index.html#about">关于</a>
       <button class="btn btn-primary btn-sm drawer-nav__auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
       <span class="drawer-nav__user" data-nav-user hidden>
         <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
@@ -145,9 +147,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/auth.js"></script>
-<script src="../assets/js/portal-home.js"></script>
-<script src="../assets/js/news-data.js"></script>
-<script src="../assets/js/pages/news-article.js"></script>
+<script src="./assets/js/auth.js"></script>
+<script src="./assets/js/portal-home.js"></script>
+<script src="./assets/js/news-data.js"></script>
+<script src="./assets/js/pages/news-article.js"></script>
 </body>
 </html>

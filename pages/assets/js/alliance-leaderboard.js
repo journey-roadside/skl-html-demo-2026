@@ -59,14 +59,18 @@
       { name: '城乡公共服务均等化政策综述', value: 418 },
       { name: '基层公共文化服务数字化建设的地方实践', value: 286 },
       { name: '县域社会治理创新的比较研究', value: 174 },
-      { name: '公共文化空间参与式更新案例', value: 132 }
+      { name: '公共文化空间参与式更新案例', value: 132 },
+      { name: '数字治理与公共政策协同分析', value: 98 },
+      { name: '湖北社科人才队伍建设研究', value: 86 }
     ],
     topics: [
       { name: '政策研究', value: 68 },
       { name: '基层治理', value: 52 },
       { name: '区域发展', value: 47 },
       { name: '文化传播', value: 39 },
-      { name: '成果案例', value: 35 }
+      { name: '成果案例', value: 35 },
+      { name: '社会治理', value: 31 },
+      { name: '理论宣讲', value: 26 }
     ]
   };
 
