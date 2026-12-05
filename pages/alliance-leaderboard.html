@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="湖北社科数据信息联盟排行榜：知识共建数据看板，展示联盟知识贡献、成员单位活跃度与专家贡献排行。">
+<meta name="theme-color" content="#fcfaf8">
+<title>联盟排行榜 · 湖北社科数据信息联盟</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/auth-modal.css">
+<link rel="stylesheet" href="../assets/css/portal-home.css">
+<link rel="stylesheet" href="../assets/css/alliance-leaderboard.css">
+</head>
+<body>
+
+<!-- ======== 顶部导航（镜像官网首页，见 AGENTS.md 镜像实现约定） ======== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="湖北社科数据信息联盟首页">
+      <span class="brand-text">
+        <span class="brand-name">湖北社科数据信息联盟</span>
+        <span class="brand-en">Hubei Social Sciences Data Alliance</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../index.html#news">官方资讯</a>
+      <a class="nav-link" href="./knowledge-alliance.html">知识联盟</a>
+      <a class="nav-link is-active" href="./alliance-leaderboard.html" aria-current="page">联盟排行榜</a>
+      <a class="nav-link" href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
+      <a class="nav-link" href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
+      <a class="nav-link" href="../index.html#about">关于</a>
+      <button class="btn btn-primary btn-sm nav-auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
+      <span class="nav-user" data-nav-user hidden>
+        <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
+          <span class="user-avatar" aria-hidden="true">研</span>
+          <span class="user-name" data-account-name>社科研究员</span>
+        </button>
+        <div class="user-menu" role="menu" data-nav-user-menu hidden>
+          <a role="menuitem" href="./account-center.html" target="_blank" rel="noopener">账户中心</a>
+          <button role="menuitem" type="button" data-auth-logout>退出登录</button>
+        </div>
+      </span>
+    </nav>
+
+    <div class="header-actions">
+      <button class="hamburger" id="hamburger" type="button" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端抽屉菜单 -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">导航</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭菜单">×</button>
+    </div>
+    <nav class="drawer-nav" aria-label="移动端导航">
+      <a href="../index.html#news">官方资讯</a>
+      <a href="./knowledge-alliance.html">知识联盟</a>
+      <a href="./alliance-leaderboard.html" aria-current="page">联盟排行榜</a>
+      <a href="./agent-square.html#agent-research"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智研</a>
+      <a href="./agent-square.html#agent-review"><span class="nav-agent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3" r="1"></circle><path d="M12 4v3"></path><rect x="4" y="7" width="16" height="11" rx="2.5"></rect><path d="M2 13h2M20 13h2"></path><circle cx="9" cy="12" r="0.8" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg></span>荆楚智审</a>
+      <a href="../index.html#about">关于</a>
+      <button class="btn btn-primary btn-sm drawer-nav__auth" type="button" data-nav-auth data-auth-open>登录 / 注册</button>
+      <span class="drawer-nav__user" data-nav-user hidden>
+        <button class="user-chip-btn" type="button" data-nav-user-trigger aria-haspopup="menu" aria-expanded="false">
+          <span class="user-avatar" aria-hidden="true">研</span>
+          <span class="user-name" data-account-name>社科研究员</span>
+        </button>
+        <div class="user-menu" role="menu" data-nav-user-menu hidden>
+          <a role="menuitem" href="./account-center.html" target="_blank" rel="noopener">账户中心</a>
+          <button role="menuitem" type="button" data-auth-logout>退出登录</button>
+        </div>
+      </span>
+    </nav>
+  </div>
+  <div class="drawer-mask" id="drawerMask" hidden></div>
+</header>
+
+<main class="rank-page">
+  <div class="container">
+
+    <!-- ======== 顶部横幅 ======== -->
+    <section class="rank-hero" aria-labelledby="rankHeroTitle">
+      <div class="rank-hero-copy">
+        <h1 class="rank-hero-title" id="rankHeroTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M6 3h12v4a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87M18 5h3v2a4 4 0 0 1-3 3.87"/></svg>
+          联盟排行榜
+        </h1>
+        <p class="rank-hero-sub">以数据共建共享为纽带，展示联盟知识贡献、成员单位活跃与专家创值表现，让每一份贡献被看见。</p>
+        <span class="rank-hero-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          数据更新于 2026-12-05
+        </span>
+      </div>
+    </section>
+
+    <!-- ======== 概览三卡 ======== -->
+    <section class="rank-overview" aria-label="联盟数据概览">
+      <article class="rank-overview-card">
+        <h2 class="rank-overview-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 19h20M8 7h8M8 11h8"/></svg>
+          知识联盟
+        </h2>
+        <div class="rank-overview-main">
+          <strong class="rank-overview-num" data-count="5200" data-suffix="+">5,200+</strong>
+          <span class="rank-overview-label">社科专业知识库</span>
+        </div>
+        <div class="rank-overview-subs">
+          <div class="rank-overview-sub">总下载<strong data-count="12600" data-suffix=" 次">12,600 次</strong></div>
+          <div class="rank-overview-sub">共享文件<strong data-count="2140">2,140</strong></div>
+          <div class="rank-overview-sub">官方精选<strong data-count="386">386</strong></div>
+        </div>
+      </article>
+
+      <article class="rank-overview-card rank-overview-card--builder">
+        <h2 class="rank-overview-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/></svg>
+          知识贡献者
+        </h2>
+        <div class="rank-overview-main">
+          <strong class="rank-overview-num" data-count="1036">1,036</strong>
+          <span class="rank-overview-label">贡献者总数</span>
+        </div>
+        <div class="rank-overview-subs">
+          <div class="rank-overview-sub">人均贡献<strong data-count="5.2" data-decimals="1" data-suffix=" 件">5.2 件</strong></div>
+          <div class="rank-overview-sub">机构贡献者<strong data-count="30">30</strong></div>
+          <div class="rank-overview-sub">个人贡献者<strong data-count="1006">1,006</strong></div>
+        </div>
+      </article>
+
+      <article class="rank-overview-card rank-overview-card--user">
+        <h2 class="rank-overview-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 20a5 5 0 0 1 6-4.6"/></svg>
+          知识使用者
+        </h2>
+        <div class="rank-overview-main">
+          <strong class="rank-overview-num" data-count="8964">8,964</strong>
+          <span class="rank-overview-label">联盟知识使用者</span>
+        </div>
+        <div class="rank-overview-subs">
+          <div class="rank-overview-sub">人均下载<strong data-count="1.4" data-decimals="1" data-suffix=" 次">1.4 次</strong></div>
+          <div class="rank-overview-sub">机构用户<strong data-count="1286">1,286</strong></div>
+          <div class="rank-overview-sub">公众用户<strong data-count="7678">7,678</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======== 三栏排行区 ======== -->
+    <section class="rank-grid" aria-label="联盟排行">
+
+      <!-- 左：共享热度排行（条形图 + tab 切换） -->
+      <article class="rank-panel">
+        <header class="rank-panel-head">
+          <h2 class="rank-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+            共享热度排行
+          </h2>
+          <div class="rank-tabs" role="tablist" aria-label="排行口径" data-rank-tabs>
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-rank-tab="files">共享文件</button>
+            <button type="button" role="tab" aria-selected="false" data-rank-tab="topics">知识主题</button>
+          </div>
+        </header>
+        <div class="rank-bars" data-rank-bars aria-live="polite">
+          <!-- 默认渲染「共享文件」口径；切换由 alliance-leaderboard.js 重绘 -->
+          <div class="rank-bar-row is-lead">
+            <span class="rank-bar-name">湖北社科成果知识图谱建设路径</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 100%"><span class="rank-bar-value">542</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">城乡公共服务均等化政策综述</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 77%"><span class="rank-bar-value">418</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">基层公共文化服务数字化建设的地方实践</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 53%"><span class="rank-bar-value">286</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">县域社会治理创新的比较研究</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 32%"><span class="rank-bar-value">174</span></div></div>
+          </div>
+          <div class="rank-bar-row">
+            <span class="rank-bar-name">公共文化空间参与式更新案例</span>
+            <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 24%"><span class="rank-bar-value">132</span></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 中：成员单位排行 Top10 -->
+      <article class="rank-panel">
+        <header class="rank-panel-head">
+          <h2 class="rank-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01"/></svg>
+            成员单位排行
+          </h2>
+        </header>
+        <ol class="rank-org-list">
+          <li class="rank-org-item">
+            <span class="rank-badge rank-badge--1" aria-label="第 1 名">1</span>
+            <span class="rank-org-name">江城大学</span>
+            <span class="rank-org-value">3,286<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge rank-badge--2" aria-label="第 2 名">2</span>
+            <span class="rank-org-name">荆楚数字智库</span>
+            <span class="rank-org-value">2,940<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge rank-badge--3" aria-label="第 3 名">3</span>
+            <span class="rank-org-name">汉江社会科学研究院</span>
+            <span class="rank-org-value">2,618<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 4 名">4</span>
+            <span class="rank-org-name">湖北省社会科学院</span>
+            <span class="rank-org-value">2,340<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 5 名">5</span>
+            <span class="rank-org-name">华中师范大学</span>
+            <span class="rank-org-value">2,105<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 6 名">6</span>
+            <span class="rank-org-name">武汉大学</span>
+            <span class="rank-org-value">1,987<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 7 名">7</span>
+            <span class="rank-org-name">中南财经政法大学</span>
+            <span class="rank-org-value">1,764<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 8 名">8</span>
+            <span class="rank-org-name">长江传媒集团</span>
+            <span class="rank-org-value">1,532<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 9 名">9</span>
+            <span class="rank-org-name">湖北省统计局</span>
+            <span class="rank-org-value">1,318<small>次</small></span>
+          </li>
+          <li class="rank-org-item">
+            <span class="rank-badge" aria-label="第 10 名">10</span>
+            <span class="rank-org-name">荆楚网</span>
+            <span class="rank-org-value">1,106<small>次</small></span>
+          </li>
+        </ol>
+      </article>
+
+      <!-- 右：专家贡献排行（前三大卡 + 4-10 列表；前三按 2-1-3 排布，冠军居中强调） -->
+      <article class="rank-panel">
+        <header class="rank-panel-head">
+          <h2 class="rank-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+            积分排行
+          </h2>
+        </header>
+        <div class="rank-expert-top">
+          <article class="rank-expert-card">
+            <span class="rank-expert-medal rank-badge rank-badge--2" aria-label="第 2 名">2</span>
+            <span class="rank-expert-avatar" role="img" aria-label="周雪芹的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <h3 class="rank-expert-name">周雪芹</h3>
+            <p class="rank-expert-points">3,140<small> 积分</small></p>
+          </article>
+          <article class="rank-expert-card is-champion">
+            <span class="rank-expert-medal rank-badge rank-badge--1" aria-label="第 1 名">1</span>
+            <span class="rank-expert-avatar" role="img" aria-label="陈明远的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <h3 class="rank-expert-name">陈明远</h3>
+            <p class="rank-expert-points">3,420<small> 积分</small></p>
+          </article>
+          <article class="rank-expert-card">
+            <span class="rank-expert-medal rank-badge rank-badge--3" aria-label="第 3 名">3</span>
+            <span class="rank-expert-avatar" role="img" aria-label="李文博的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <h3 class="rank-expert-name">李文博</h3>
+            <p class="rank-expert-points">2,880<small> 积分</small></p>
+          </article>
+        </div>
+        <ol class="rank-expert-list">
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 4 名">4</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="陈柏舟的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">陈柏舟</span>
+            <span class="rank-expert-item-value">2,690 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 5 名">5</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="郑子单的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">郑子单</span>
+            <span class="rank-expert-item-value">2,410 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 6 名">6</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="刘天乐的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">刘天乐</span>
+            <span class="rank-expert-item-value">2,180 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 7 名">7</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="杨祖缇的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">杨祖缇</span>
+            <span class="rank-expert-item-value">1,860 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 8 名">8</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="林德华的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">林德华</span>
+            <span class="rank-expert-item-value">1,520 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 9 名">9</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="张星池的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">张星池</span>
+            <span class="rank-expert-item-value">1,340 分</span>
+          </li>
+          <li class="rank-expert-item">
+            <span class="rank-badge" aria-label="第 10 名">10</span>
+            <span class="rank-expert-item-avatar" role="img" aria-label="梁明的头像"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8H4z" fill="currentColor"/></svg></span>
+            <span class="rank-expert-item-name">梁明</span>
+            <span class="rank-expert-item-value">1,120 分</span>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<!-- ======== 页脚（镜像官网首页） ======== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-name">湖北社科数据信息联盟</span>
+        <span class="brand-en footer-brand-en">Hubei Social Sciences Data Alliance</span>
+        <p class="footer-slogan">一站式社科研究与理论宣讲数智化平台<br>让知识流动，让研究更高效</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title">平台工具</h3>
+        <a href="./knowledge-alliance.html">知识联盟</a>
+        <a href="./alliance-leaderboard.html">联盟排行榜</a>
+        <a href="#" data-toast="更新日志后续接入">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title">生态共建</h3>
+        <a href="#" data-toast="入驻申请流程后续接入">申请入驻</a>
+        <a href="#" data-toast="联盟章程后续接入">联盟章程</a>
+        <a href="#" data-toast="数据共享标准后续接入">数据共享标准</a>
+        <a href="#" data-toast="成员单位名录后续接入">成员单位名录</a>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-col-title">支持与法律</h3>
+        <a href="#" data-toast="用户协议后续接入">用户协议</a>
+        <a href="#" data-toast="隐私政策后续接入">隐私政策</a>
+        <a href="#" data-toast="免责声明后续接入">免责声明</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 社科智联 · 湖北省社科联<span class="footer-divider">|</span>运营主体：<a href="https://www.hbskw.com/" target="_blank" rel="noopener">湖北省社会科学界联合会</a></span>
+      <span>鄂ICP备XXXXXXXX号</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/portal-home.js"></script>
+<script src="../assets/js/alliance-leaderboard.js"></script>
+</body>
+</html>

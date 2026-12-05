@@ -21,11 +21,13 @@
 | V5.6 | 2026-11-13 | 品牌英文名统一：全站「SOCIAL SCIENCE UNION」改为「Hubei Social Sciences Data Alliance」，覆盖官网首页顶栏与页脚、资讯列表 / 详情页顶栏与页脚、统一工作台壳侧栏品牌位（由 `workbench.js` 注入，各工作台页面共用）；配套响应式修复——门户顶栏在 900–959.98px 隐藏英文名避免导航折行，工作台 240px 侧栏英文名收紧为 8px / 0.06em 保证单行完整显示 |
 | V5.7 | 2026-11-16 | 官网首页「最新动态」整卡可点：4 张卡片由静态 `article` 改为链接，点击在当前页跳转资讯详情页（`pages/news-article.html?id=4/5/7/8`），不再需要先进列表页；补键盘焦点环（`--ring`）与标题悬停变色，并把卡片悬停选择器提为 `.news-strip .news-card:hover`（原 `.news-card:hover` 一直被后写的 `.reveal.in { transform: none }` 同优先级覆盖，上浮效果实际未生效），再用 `.news-card.reveal` 合并过渡让阴影 / 描边按 `--dur-mid` 过渡。另删除 `portal-home.css` 中重复的全局 `:focus-visible`（后写那条用 `--accent` 奶油色，实际生效且对页面底色对比度约 1.15:1，键盘焦点几乎不可见），全站焦点环统一回 `--ring`；`PROJECT_CONTEXT.md` 版本号同步 V5.7。资讯列表页仍按原约定新窗口打开详情 |
 | V5.8 | 2026-11-18 | 会话文件保存到「我的文件」：社科智研工作台 5 张引用资料 / 生成文件卡与「会话文件」面板 3 条产出物新增保存图标按钮（位于箭头左侧），点击写入 `assets/js/my-files.js` 的 `SKMyFiles` 并持久化到 localStorage；保存后切换为对勾书签并禁用，刷新后保持，同名文件在消息卡与文件面板间同步；未登录先弹登录框，登录成功后自动补做保存。卡片由单一 `button` 改为 wrapper + 内部打开按钮 + 兄弟保存按钮，避免按钮嵌套；窄屏 `.message-source-row` 改用 `minmax(0, 1fr)` 防止保存按钮被挤出视口。`pages/my-knowledge.html` 中引用资料只显示格式标签（PDF），`my-files.js` 读取时把历史「引用资料」类型自动迁移为 PDF |
+| V5.9 | 2026-12-05 | 新增联盟排行榜页：`pages/alliance-leaderboard.html`（官网子页，导航与页脚镜像首页，本页导航项为选中态），布局参考数据看板式排行榜——顶部横幅（标题 / 副标题 / 数据更新时间）、概览三卡（知识联盟 / 知识贡献者 / 知识使用者，数字滚动动画）、三栏排行区（共享热度条形图带「共享文件 / 知识主题」tab 切换、成员单位 Top10 前三奖牌徽章、积分排行前三大卡按 2-1-3 排布冠军居中 + 4-10 名列表）；共享文件榜下载数与知识联盟页演示数据对齐。样式独立为 `assets/css/alliance-leaderboard.css`（仅引用 tokens.css 全站令牌），交互在 `assets/js/alliance-leaderboard.js`（数字滚动 + tab 重绘条形图，`prefers-reduced-motion` 降级）。官网首页新增两个入口——导航「知识联盟」右侧「联盟排行榜」（桌面导航与移动抽屉同步）与共建生态按钮行「联盟章程」左侧按钮，均新开标签页 |
 
-当前根目录以 V5.8 为主版本：
+当前根目录以 V5.9 为主版本：
 
 - `index.html` 为「湖北社科数据信息联盟」官网首页。
 - `pages/knowledge-alliance.html` 为知识联盟（工作台首页）。
+- `pages/alliance-leaderboard.html` 为联盟排行榜（官网数据看板子页）。
 - `pages/agent-square.html` 为智能体广场（荆楚智研 / 荆楚智审）。
 - `pages/research-assistant.html` 为社科智研会话助手。
 - `pages/projects.html` 为项目列表，`pages/my-knowledge.html` 为我的知识。
@@ -49,6 +51,7 @@ python -m http.server 8080
 | `index.html` | 湖北社科数据信息联盟官网 | 品牌首屏、最新动态（4 张卡片整卡可点，当前页跳转资讯详情）、双智能体入口（荆楚智研 / 荆楚智审）、研究能力、联盟共建、关于与二维码 |
 | `pages/news.html` | 官方资讯 | 官网资讯文章列表：27 条分 3 页，底部分页仅页码（无上一页 / 下一页）；顶部导航镜像官网首页，「官方资讯」为选中态；入口为官网首页「最新动态」板块（卡片直达详情、「查看更多」进本列表），点标题新窗口打开文章详情 |
 | `pages/news-article.html` | 资讯详情 | 单篇文章：标题、发布时间与发布作者、正文（段落 / 小标题 / 配图与图注）、底部上一篇 / 下一篇导航（带标题；最新一篇的左侧、最后一篇的右侧改放「返回资讯首页」）；宽度与资讯列表页一致（860px）；正文超一屏时右下角出现回到顶部圆钮（短文章不出现）；地址契约 `?id=<1-27>`，无匹配回列表页；正文数据在 `assets/js/news-data.js`，长度刻意不一以演示长短文章与图文 / 纯文字两类排版 |
+| `pages/alliance-leaderboard.html` | 联盟排行榜 | 知识共建数据看板：顶部横幅（标题 / 副标题 / 数据更新时间）、概览三卡（知识联盟 / 知识贡献者 / 知识使用者，数字滚动动画）、三栏排行区（共享热度条形图，右上角「共享文件 / 知识主题」tab 切换；成员单位 Top10，前三名奖牌徽章；积分排行，前三大卡按 2-1-3 排布 + 4-10 名列表）；数据为静态演示口径，样式在 `assets/css/alliance-leaderboard.css`，交互在 `assets/js/alliance-leaderboard.js`；导航镜像官网首页且「联盟排行榜」为选中态；入口为官网首页导航（桌面与移动抽屉）及共建生态按钮行，均新开标签页 |
 | `pages/knowledge-alliance.html` | 知识联盟（工作台底座） | 共享文件浏览、文件信息、相关文件与共享审核入口 |
 | `pages/agent-square.html` | 智能体广场 | 荆楚智研、荆楚智审双智能体：概述、适用场景、核心能力、使用边界与快速开始（#agent-research / #agent-review 锚点） |
 | `pages/projects.html` | 项目列表 | 课题示例、项目详情、对话、创建 / 重命名项目；对话项三点菜单（移出项目 / 归档 / 删除，已归档项为取消归档）、搜索框右侧「状态」筛选（全部 / 未归档 / 已归档，默认全部；已归档项带橙色全圆角标签、排在未归档之后）、项目资料本地上传与删除、格式筛选含「全部」 |
@@ -73,6 +76,7 @@ html-demo/
 ├─ pages/
 │  ├─ news.html                # 官方资讯（官网资讯文章列表，导航镜像官网首页）
 │  ├─ news-article.html        # 资讯详情（单篇文章，?id= 定位）
+│  ├─ alliance-leaderboard.html # 联盟排行榜（知识共建数据看板，导航镜像官网首页）
 │  ├─ knowledge-alliance.html  # 知识联盟（工作台底座）
 │  ├─ agent-square.html        # 智能体广场（荆楚智研 / 荆楚智审）
 │  ├─ research-assistant.html  # 社科智研工作台
@@ -97,6 +101,7 @@ html-demo/
 │  │  ├─ account-center.css    # 账户中心样式
 │  │  ├─ news.css              # 官方资讯列表页样式（导航与基础复用 portal-home.css）
 │  │  ├─ news-article.css      # 资讯详情页正文排版
+│  │  ├─ alliance-leaderboard.css # 联盟排行榜页样式（导航与基础复用 portal-home.css）
 │  │  ├─ v4.css                # 旧工作台样式（保留兼容）
 │  │  ├─ <page>.css            # 各页面专用样式
 │  │  └─ pages/
